@@ -9,5 +9,36 @@
   "harness_revision": "cf9d775bf15aa5f62dc9b0f89fcf0de95401c122",
   "repository": "lean4human/L4H-20261212-163823-BABC-SignedRootedForestRatioUpperBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does the following bound hold for every integer $n\\ge 2$?\n\n$$\\frac{f_n}{f_{n-1}}\\le 4.$$",
+          "title": "An upper bound of four for consecutive signed rooted forest counts",
+          "value": "A uniform bound on growth from one size to the next for the equivalence classes of signed rooted forests."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\ge 2$，以下不等式是否成立？\n\n$$\\frac{f_n}{f_{n-1}}\\le 4.$$",
+          "title": "相邻有符号有根森林计数的比值上界四",
+          "value": "给出有符号有根森林等价类计数从一个规模到下一个规模的统一增长上界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Yunhyung Cho",
+          "Eunjeong Lee",
+          "Mikiya Masuda",
+          "Seonjeong Park"
+        ],
+        "locator": "Question Four dot Five, page seven, upper bound for the forest ratios.",
+        "path": "README.md",
+        "prior_credit": "Cho, Lee, Masuda, and Park posed the forest ratio bound in their 2021 preprint. Eunmi Kim and Seonjeong Park proved the bound for every index in their 2026 preprint, using both parts of Theorem One dot Two and the initial forest ratio recorded in the introduction.",
+        "revision": "f3449c229dbd9f08eacd663fca599a3a62e05340",
+        "sha256": "5554288ceb88e93b2229449e2f5941efbd00967ec74578159de0fc230673536b"
+      },
+      "state": "preparing",
+      "target_digest": "327db6d002b551508ebde42c4297791d193f183de36c04604aafa735a084d910"
+    }
+  }
 }
