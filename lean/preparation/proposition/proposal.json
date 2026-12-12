@@ -1,0 +1,108 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each integer $k\\ge 0$, consider rooted forests on $\\{1,\\ldots,k\\}$ with one root per component and a sign $+$ or $-$ on each edge.",
+      "id": "forest-objects",
+      "lean_fragment": "structure SignedRootedForest (n : ℕ) where\n  parent : Fin n → Option (Fin n)\n  terminates : ∀ v : Fin n, ∃ k : ℕ,\n    Function.iterate (fun current : Option (Fin n) => current.bind parent) k (some v) = none\n  sign : Fin n → Bool\n  rootSign : ∀ v : Fin n, parent v = none → sign v = false",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Take equivalence classes under isomorphisms preserving roots and edge signs and the operation that reverses all signs on edges from a chosen vertex to its children at once.",
+      "id": "equivalence",
+      "lean_fragment": "def signedRootedForestRel (n : ℕ) (F G : SignedRootedForest n) : Prop :=\n  ∃ relabel : Equiv.Perm (Fin n), ∃ flips : Fin n → Bool,\n    (∀ v, G.parent (relabel v) = Option.map relabel (F.parent v)) ∧\n    (∀ v p, F.parent v = some p → G.sign (relabel v) = (F.sign v ^^ flips p))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $f_k$ count these classes, with $f_0=1$ for the empty forest.",
+      "id": "forest-count",
+      "lean_fragment": "noncomputable def signedRootedForestCount (n : ℕ) : ℕ :=\n  Nat.card (Quot (signedRootedForestRel n))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The forest of $k$ isolated roots gives $f_k>0$, so each denominator is positive.",
+      "id": "positive-denominator",
+      "lean_fragment": "0 < signedRootedForestCount (n - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the following bound hold for every integer $n\\ge 2$?",
+      "id": "index-range",
+      "lean_fragment": "∀ n : ℕ, 2 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\frac{f_n}{f_{n-1}}\\le 4.$$",
+      "id": "upper-bound",
+      "lean_fragment": "(signedRootedForestCount n : ℚ) / (signedRootedForestCount (n - 1) : ℚ) ≤ 4",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f3449c229dbd9f08eacd663fca599a3a62e05340",
+  "reading": {
+    "en": {
+      "contribution": "The target uses parent maps and edge signs to define the source quotient directly. It asks whether each consecutive forest count divided by its predecessor is at most four, starting at size two, and records positivity of the denominator.",
+      "credit": "Yunhyung Cho, Eunjeong Lee, Mikiya Masuda, and Seonjeong Park posed the question in their 2021 preprint. Eunmi Kim and Seonjeong Park proved the forest bound for every index in their 2026 preprint.",
+      "motivation": "The signed rooted forest classes enumerate toric isomorphism classes of Fano Bott manifolds. The question asks for a uniform bound on how fast their count grows from one size to the next.",
+      "statement": "Does the following bound hold for every integer $n\\ge 2$?\n\n$$\\frac{f_n}{f_{n-1}}\\le 4.$$",
+      "title": "An upper bound of four for consecutive signed rooted forest counts"
+    },
+    "zh": {
+      "contribution": "冻结目标用父指针和边的符号表示森林，并按原文的同构和局部翻转取商。命题从规模二开始询问相邻森林计数之比是否至多为四，并明确要求分母为正。",
+      "credit": "Yunhyung Cho、Eunjeong Lee、Mikiya Masuda 和 Seonjeong Park 在二〇二一年预印本中提出这个问题。Eunmi Kim 和 Seonjeong Park 在二〇二六年预印本中证明了所有下标的森林比值上界。",
+      "motivation": "有符号有根森林的等价类计数也给出 Fano Bott 流形的环面同构类数。这个问题问的是计数从一个规模到下一个规模时，增长倍数是否存在统一上界。",
+      "statement": "对每个整数 $n\\ge 2$，以下不等式是否成立？\n\n$$\\frac{f_n}{f_{n-1}}\\le 4.$$",
+      "title": "相邻有符号有根森林计数的比值上界四"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-163823-BABC-SignedRootedForestRatioUpperBound",
+  "review_scope": {
+    "boundary_cases": "At size zero there is one empty forest. At the first admissible ratio the denominator is the singleton-root count and Table One gives the ratio two. Every larger numerator uses the immediately preceding size.",
+    "correspondence": {
+      "conclusion": "For every admissible index the current forest count divided by the preceding forest count is at most four. The frozen target also explicitly asserts positivity of that preceding count.",
+      "correspondence": "A finite rooted forest corresponds to a finite parent map whose paths terminate. A permutation and a mask on parents generate the same quotient as rooted sign-preserving isomorphisms and the local flips in the paper.",
+      "definitions": "A forest is encoded by its terminating parent map and one sign at each nonroot vertex. The quotient identifies isomorphic forests and allows simultaneous reversals of the child edges at each parent.",
+      "hypotheses": "There is one root per component and each edge has either of two signs. The numerator size is an integer at least two and the isolated-root forest ensures the denominator is positive.",
+      "reviewer": "site-review-zL4eowVW3jV_ov3F8NeOKaqOHSCkYD2cgPJusqhIXpo",
+      "scope": "The original authors separately ask the upper-bound property for the forest sequence. Kim and Park prove it for all admissible indices by specializing their local-color counting results to two colors and including the initial ratio.",
+      "source_statement": "Question Four dot Five on page seven asks about increase and boundedness by four for two sequences. This target takes exactly the forest sequence and its upper-bound clause."
+    },
+    "dependencies": "All forest definitions appear in the frozen target, which imports Mathlib. The later written proof is recorded with its own authors and neither that proof nor the companion tree refutation is imported into the target.",
+    "domains": "All finite forest sizes are natural numbers. The finite vertex type is a relabeling of the source vertex set. Count ratios are rational, so there is no rounding of natural-number quotients.",
+    "nonvacuity": "The condition on the index is satisfied at two and beyond. The forest with all vertices isolated represents a quotient class for every size, including the size used in each denominator.",
+    "preparer": "site-publication-f3449c229dbd9f08eacd663fca599a3a62e05340",
+    "reviewer": "site-review-zL4eowVW3jV_ov3F8NeOKaqOHSCkYD2cgPJusqhIXpo",
+    "source_sha256": "5554288ceb88e93b2229449e2f5941efbd00967ec74578159de0fc230673536b",
+    "target_digest": "327db6d002b551508ebde42c4297791d193f183de36c04604aafa735a084d910"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Yunhyung Cho",
+      "Eunjeong Lee",
+      "Mikiya Masuda",
+      "Seonjeong Park"
+    ],
+    "locator": "Question Four dot Five, page seven, upper bound for the forest ratios.",
+    "path": "README.md",
+    "prior_credit": "Cho, Lee, Masuda, and Park posed the forest ratio bound in their 2021 preprint. Eunmi Kim and Seonjeong Park proved the bound for every index in their 2026 preprint, using both parts of Theorem One dot Two and the initial forest ratio recorded in the introduction.",
+    "revision": "f3449c229dbd9f08eacd663fca599a3a62e05340",
+    "sha256": "5554288ceb88e93b2229449e2f5941efbd00967ec74578159de0fc230673536b"
+  },
+  "source_digest": "5554288ceb88e93b2229449e2f5941efbd00967ec74578159de0fc230673536b",
+  "sources": {
+    "README.md": {
+      "sha256": "5554288ceb88e93b2229449e2f5941efbd00967ec74578159de0fc230673536b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Roots have no parent. The sign of a nonroot vertex records its incoming edge. -/\nstructure SignedRootedForest (n : ℕ) where\n  parent : Fin n → Option (Fin n)\n  terminates : ∀ v : Fin n, ∃ k : ℕ,\n    Function.iterate (fun current : Option (Fin n) => current.bind parent) k (some v) = none\n  sign : Fin n → Bool\n  rootSign : ∀ v : Fin n, parent v = none → sign v = false\n\n/-- Relabeling and flipping the outgoing edges at any chosen set of parents. -/\ndef signedRootedForestRel (n : ℕ) (F G : SignedRootedForest n) : Prop :=\n  ∃ relabel : Equiv.Perm (Fin n), ∃ flips : Fin n → Bool,\n    (∀ v, G.parent (relabel v) = Option.map relabel (F.parent v)) ∧\n    (∀ v p, F.parent v = some p → G.sign (relabel v) = (F.sign v ^^ flips p))\n\n/-- The number of equivalence classes of signed rooted forests on n vertices. -/\nnoncomputable def signedRootedForestCount (n : ℕ) : ℕ :=\n  Nat.card (Quot (signedRootedForestRel n))\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 2 ≤ n →\n    0 < signedRootedForestCount (n - 1) ∧\n      (signedRootedForestCount n : ℚ) / (signedRootedForestCount (n - 1) : ℚ) ≤ 4\n",
+    "state": "preparing",
+    "target_digest": "327db6d002b551508ebde42c4297791d193f183de36c04604aafa735a084d910"
+  },
+  "target_id": "proposition"
+}

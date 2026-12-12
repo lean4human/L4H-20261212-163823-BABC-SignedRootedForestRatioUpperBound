@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At size zero all vertex functions have empty domain. At a root the fixed Boolean value removes an otherwise artificial sign choice.",
+      "clause": "forest-objects",
+      "conclusion": "Each rooted signed forest induces its parent map and incoming signs. Conversely these fields determine the forest and its edge signs.",
+      "definitions": "The finite vertex type reindexes the labeled set of the paper. A missing parent marks a root and each nonroot stores the sign of its incoming edge.",
+      "dependencies": "The vertex representation uses finite indices, option-valued parents, Boolean signs, and iteration of the parent step from Mathlib and Lean.",
+      "hypotheses": "The parent iteration must reach the missing parent from every vertex. On a finite vertex set this excludes directed cycles and gives one root in each component.",
+      "nonvacuity": "At every size the parent map with no parent at any vertex and the constant false sign give the isolated-root forest.",
+      "quantifiers": "Every natural size is represented. Each vertex has a finite parent path whose length may depend on the vertex.",
+      "scope_and_credit": "Definition Two dot Three on page three and Section Three on page four of Cho, Lee, Masuda, and Park specify the signed rooted objects.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A vertex without children can be flipped with no effect. The sign test applies to actual edges and a root has the common dummy sign.",
+      "clause": "equivalence",
+      "conclusion": "A sequence of moves transports its flips through relabeling. Repeated flips at a parent cancel in pairs and flips at different parents act on disjoint edges. Every mask can be applied by the individual moves.",
+      "definitions": "Transport of the parent map preserves roots and edges. The Boolean exclusive or changes each incoming sign according to the bit of its parent.",
+      "dependencies": "The relation uses the parent and sign fields of the finite forest structure together with permutations and Boolean exclusive or.",
+      "hypotheses": "For pure isomorphism all flip bits are false. A single permitted local move has the identity permutation and a single true bit at the chosen parent.",
+      "nonvacuity": "The identity permutation and all-false mask relate each forest to itself, including the forest with no vertices.",
+      "quantifiers": "For each size and pair of forests the witnesses are one vertex permutation and one Boolean choice per source parent. The constraints apply to every parent pointer and actual edge.",
+      "scope_and_credit": "Section Three on page four of the original paper generates the equivalence relation by child-edge reversals. It is the relation used for the forest count in Section Four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All functions out of the empty vertex set are unique, so zero vertices give exactly one forest and one quotient class.",
+      "clause": "forest-count",
+      "conclusion": "The quotient cardinality counts the forest classes of Section Four size by size. At zero it counts the single empty forest class.",
+      "definitions": "The count is the natural cardinality of the quotient under relabeling and local flips. Components of any allowed size can occur.",
+      "dependencies": "The natural cardinality uses the local quotient and standard Mathlib definitions. Finiteness follows from the finite data of the forest representation.",
+      "hypotheses": "Parent and sign maps have finite domains and finite codomains. Their property fields are proofs, so the forest type and its quotient are finite.",
+      "nonvacuity": "The isolated-root forest gives an element of the quotient at every size. At zero this element is the empty forest.",
+      "quantifiers": "The count is defined at each natural size and the size remains fixed throughout the quotient.",
+      "scope_and_credit": "Section Four of Cho, Lee, Masuda, and Park distinguishes the forest count from the connected-tree count. Its forest generating function has constant term one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first denominator counts forests on one vertex. The same construction includes the unique empty forest when applied at size zero.",
+      "clause": "positive-denominator",
+      "conclusion": "The target explicitly includes denominator positivity alongside the rational inequality. This is a property of the counting model given in the source assumptions.",
+      "definitions": "The denominator counts classes of forests on the preceding number of vertices. With no parent edges all vertices are roots.",
+      "dependencies": "This obligation uses the finite forest quotient and its isolated-root representative. It requires no inequality relating counts at different sizes.",
+      "hypotheses": "Finiteness of the forest quotient and the existence of the isolated-root class give a positive natural cardinality.",
+      "nonvacuity": "The antecedent admits the index two. The singleton root forest witnesses a positive denominator at that index.",
+      "quantifiers": "Every admissible numerator index contributes its preceding size to the positivity conjunct. The isolated-root argument is uniform in that size.",
+      "scope_and_credit": "This is an explicit well-definedness obligation for the source ratio. The displayed inequality of Question Four dot Five uses that positive denominator.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The range includes two and excludes zero and one. The first quotient therefore compares sizes two and one.",
+      "clause": "index-range",
+      "conclusion": "The same index fixes both the positive denominator and the upper bound on the adjacent quotient.",
+      "definitions": "The index is the vertex count of the numerator forest. Its predecessor is the vertex count used in the denominator.",
+      "dependencies": "The domain and the admissibility restriction use only the natural numbers and their usual order.",
+      "hypotheses": "The lower bound of two is the only restriction on the quantified index. Natural subtraction agrees with integer predecessor in this range.",
+      "nonvacuity": "The natural number two satisfies the index restriction and both corresponding counts are defined.",
+      "quantifiers": "The proposition quantifies over every natural numerator index at least two. These are precisely the integers in the displayed range.",
+      "scope_and_credit": "The paragraph preceding Question Four dot Five starts both ratio sequences at two. Kim and Park make the same lower endpoint explicit in their restatement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first quotient is two according to Table One. The statement imposes no upper cutoff on indices and permits equality at four.",
+      "clause": "upper-bound",
+      "conclusion": "The quotient of the current forest count by the predecessor count is at most four. The order and the inclusive bound reproduce the question.",
+      "definitions": "The numerator and denominator are the corresponding forest counts cast to the rationals before division.",
+      "dependencies": "The quotient and inequality use rational division and order together with the finite forest counts defined in the same target.",
+      "hypotheses": "The shared index restriction starts the ratios at two. The positive-denominator conjunct makes the rational expression match ordinary division.",
+      "nonvacuity": "The first index is admissible and its denominator is one by the singleton-root count in Table One.",
+      "quantifiers": "For each independently chosen admissible index the inequality compares the current count to the immediately preceding count.",
+      "scope_and_credit": "Cho, Lee, Masuda, and Park posed this forest bound in Question Four dot Five. The two parts of Kim and Park’s Theorem One dot Two and the following paragraph give a later written proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "12e16d6f4f29c9cd3c1504f1af2cb1fbb140da0b080e2797131eb844a63450b8",
+  "repository": "lean4human/L4H-20261212-163823-BABC-SignedRootedForestRatioUpperBound",
+  "reviewer_operation": "site-review-zL4eowVW3jV_ov3F8NeOKaqOHSCkYD2cgPJusqhIXpo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The clauses cover the vertex domain and forest shape, the edge signs and generated equivalence relation, the resulting count and its zero case, positivity of the preceding count, the universal index range, and the direction and constant of the inequality. Together they cover the complete forest upper-bound question in the original paper. The other sequence and the monotonicity property are independently posed parts of the same printed question.",
+  "source_digest": "5554288ceb88e93b2229449e2f5941efbd00967ec74578159de0fc230673536b",
+  "target_id": "proposition"
+}
