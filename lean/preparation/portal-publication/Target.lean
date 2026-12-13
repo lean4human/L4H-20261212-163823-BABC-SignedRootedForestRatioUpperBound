@@ -4,7 +4,7 @@ import Mathlib
 structure SignedRootedForest (n : ℕ) where
   parent : Fin n → Option (Fin n)
   terminates : ∀ v : Fin n, ∃ k : ℕ,
-    Function.iterate (fun current : Option (Fin n) => current.bind parent) k (some v) = none
+    Nat.iterate (α := Option (Fin n)) (fun current => current.bind parent) k (some v) = none
   sign : Fin n → Bool
   rootSign : ∀ v : Fin n, parent v = none → sign v = false
 
