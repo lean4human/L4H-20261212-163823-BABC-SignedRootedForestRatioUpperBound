@@ -24,6 +24,30 @@
           "value": "给出有符号有根森林等价类计数从一个规模到下一个规模的统一增长上界。"
         }
       },
+      "review": {
+        "boundary_cases": "At size zero there is one empty forest. At the first admissible ratio the denominator is the singleton-root count and Table One gives the ratio two. Every larger numerator uses the immediately preceding size.",
+        "correspondence": {
+          "conclusion": "For every admissible index the current forest count divided by the preceding forest count is at most four. The frozen target also explicitly asserts positivity of that preceding count.",
+          "correspondence": "A finite rooted forest corresponds to a finite parent map whose paths terminate. A permutation and a mask on parents generate the same quotient as rooted sign-preserving isomorphisms and the local flips in the paper.",
+          "definitions": "A forest is encoded by its terminating parent map and one sign at each nonroot vertex. The quotient identifies isomorphic forests and allows simultaneous reversals of the child edges at each parent.",
+          "hypotheses": "There is one root per component and each edge has either of two signs. The numerator size is an integer at least two and the isolated-root forest ensures the denominator is positive.",
+          "reviewer": "site-review-f-wuA3Z9FQ2dJLqZdTFSLCNKMq_sGrc9A7VH1aklOyg",
+          "scope": "The original authors separately ask the upper-bound property for the forest sequence. Kim and Park prove it for all admissible indices by specializing their local-color counting results to two colors and including the initial ratio.",
+          "source_statement": "Question Four dot Five on page seven asks about increase and boundedness by four for two sequences. This target takes exactly the forest sequence and its upper-bound clause."
+        },
+        "dependencies": "All forest definitions appear in the frozen target, which imports Mathlib. The later written proof is recorded with its own authors and neither that proof nor the companion tree refutation is imported into the target.",
+        "domains": "All finite forest sizes are natural numbers. The finite vertex type is a relabeling of the source vertex set. Count ratios are rational, so there is no rounding of natural-number quotients.",
+        "evidence": {
+          "audit_sha256": "62bc1a967be9f2b99b298a99859528822d22a524927a83cc5b441549c8369414",
+          "owner_pull_request": 2,
+          "proposal_sha256": "27c498474d2c8bcf4699e626b762e6e171d6dc01fa4f27c6a4c928d7a6fe96d4"
+        },
+        "nonvacuity": "The condition on the index is satisfied at two and beyond. The forest with all vertices isolated represents a quotient class for every size, including the size used in each denominator.",
+        "preparer": "site-publication-e159f4202f98582f719f9c071833db51b7710a23",
+        "reviewer": "site-review-f-wuA3Z9FQ2dJLqZdTFSLCNKMq_sGrc9A7VH1aklOyg",
+        "source_sha256": "ba05609e9ee5e25e69c63c20e3842948dd1a09b92936de7653366151fc886ab8",
+        "target_digest": "1549be35051aea288c5ea5282f9acccd03ff58f290d22fd48ef05e9b84f4dab5"
+      },
       "source": {
         "authors": [
           "Yunhyung Cho",
@@ -37,7 +61,7 @@
         "revision": "e159f4202f98582f719f9c071833db51b7710a23",
         "sha256": "ba05609e9ee5e25e69c63c20e3842948dd1a09b92936de7653366151fc886ab8"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1549be35051aea288c5ea5282f9acccd03ff58f290d22fd48ef05e9b84f4dab5"
     }
   }
