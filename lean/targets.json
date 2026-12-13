@@ -34,11 +34,11 @@
         "locator": "Question Four dot Five, page seven, upper bound for the forest ratios.",
         "path": "README.md",
         "prior_credit": "Cho, Lee, Masuda, and Park posed the forest ratio bound in their 2021 preprint. Eunmi Kim and Seonjeong Park proved the bound for every index in their 2026 preprint, using both parts of Theorem One dot Two and the initial forest ratio recorded in the introduction.",
-        "revision": "f3449c229dbd9f08eacd663fca599a3a62e05340",
-        "sha256": "5554288ceb88e93b2229449e2f5941efbd00967ec74578159de0fc230673536b"
+        "revision": "e159f4202f98582f719f9c071833db51b7710a23",
+        "sha256": "ba05609e9ee5e25e69c63c20e3842948dd1a09b92936de7653366151fc886ab8"
       },
       "state": "preparing",
-      "target_digest": "327db6d002b551508ebde42c4297791d193f183de36c04604aafa735a084d910"
+      "target_digest": "1549be35051aea288c5ea5282f9acccd03ff58f290d22fd48ef05e9b84f4dab5"
     }
   }
 }
